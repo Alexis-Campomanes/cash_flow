@@ -1,0 +1,16 @@
+# --- Claude Code ---
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+
+# --- Variables de entorno y secretos ---
+.env
+.env.*
+!.env.example
+
+# --- .NET / Visual Studio ---
+bin/
+obj/
+.vs/
+*.user
+*.suo

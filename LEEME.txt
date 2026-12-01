@@ -1,0 +1,38 @@
+SISTEMA DE VENTAS - FARMACIA (proyecto de estudio, datos dummy)
+==============================================================
+
+1. BASE DE DATOS
+   - Abre SQL Server Management Studio y ejecuta BD_FARMACIA.sql completo.
+   - Crea la base BD_FARMACIA con las 11 tablas del informe mas TBL_PROVEEDOR
+     y la columna motivo_anulacion en TBL_VENTA.
+
+2. CONEXION
+   - Abre Datos/Db.cs y cambia el servidor en "Cadena" si el tuyo no es
+     localhost\SQLEXPRESS (por ejemplo: solano\SQLEXPRESS).
+
+3. PROYECTO
+   - En Visual Studio 2022 (o superior) abre FarmaciaVentas.csproj.
+   - Requiere .NET 8 SDK con la carga de trabajo "Desarrollo de escritorio .NET".
+   - Visual Studio restaura el paquete Microsoft.Data.SqlClient al abrir.
+   - Ejecuta con F5.
+
+4. USUARIOS DE PRUEBA (contrasena 1234)
+   - admin      -> Administrador (todo, incluye clientes y proveedores)
+   - cajero01   -> Cajero (ventas y anulaciones)
+   - quimico01  -> Quimico Farmaceutico (sin acceso a ventas en este prototipo)
+
+5. QUE INCLUYE
+   - Login con roles y contrasena con hash SHA2_256 + sal (RNF-03, RF-15).
+   - Ventas: busqueda por nombre/codigo/principio activo, lotes FEFO,
+     bloqueo de lotes vencidos, validacion de stock, carrito, pagos
+     en efectivo/tarjeta/Yape/Plin con vuelto, transaccion completa.
+   - Anulacion de ventas: devuelve el stock a los lotes y marca la venta ANULADA.
+   - CRUD de clientes y de proveedores (los proveedores se desactivan, no se borran).
+
+6. QUE FALTA (fuera de este prototipo)
+   - Registro de validacion de recetas en TBL_VALIDACION_RECETA (hoy solo se
+     pregunta con un mensaje Si/No).
+   - Emision de comprobantes (TBL_COMPROBANTE) y servicio de pasarela de pago.
+   - Apertura y cierre de caja desde la interfaz (la caja se crea por SQL).
+   - Compras y reportes.
+   - Los datos dummy del informe (lotes, precios) son ficticios.
